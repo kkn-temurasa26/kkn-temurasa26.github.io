@@ -1029,6 +1029,47 @@ body.loaded .loader {
   transform: translate(2px, -2px);
 }
 
+.map-card {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.map-card:hover {
+  border-color: rgba(61, 123, 181, 0.35);
+  box-shadow: var(--shadow);
+}
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 36vw, 400px);
+  border: 0;
+  filter: grayscale(0.35) saturate(0.85) contrast(0.96);
+  transition: filter 0.5s ease;
+}
+.map-card:hover iframe { filter: none; }
+[data-theme="dark"] .map-card iframe {
+  filter: invert(0.9) hue-rotate(180deg) grayscale(0.25) contrast(0.9);
+}
+[data-theme="dark"] .map-card:hover iframe {
+  filter: invert(0.86) hue-rotate(180deg) grayscale(0.15) contrast(0.92);
+}
+.map-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+}
+.map-info p {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .cta-banner {
   position: relative;
   margin-top: clamp(2rem, 4vw, 3rem);
