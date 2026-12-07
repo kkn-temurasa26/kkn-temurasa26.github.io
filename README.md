@@ -34,29 +34,21 @@ python3 -m http.server 8000
 
 ## Deploy ke GitHub Pages
 
-Repo sudah dinamai **KKN-Portofolio**, jadi URL-nya nanti:
+Situs sudah live di **https://kkn-temurasa26.github.io/**
 
+- Repo: `kkn-temurasa26/kkn-temurasa26.github.io` (organisasi `kkn-temurasa26`)
+- Branch: `main`, folder root
+- Repo harus tetap **publik** agar GitHub Pages gratis tetap aktif
+
+Setiap perubahan konten cukup di-commit lalu push — Pages rebuild otomatis ±1–2 menit:
+
+```bash
+git add .
+git commit -m "Update konten"
+git push origin main
 ```
-https://ahhrahmad.github.io/KKN-Portofolio/
-```
 
-1. Buat repo baru di GitHub: **`KKN-Portofolio`** (public).
-2. Push folder ini:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Website KKN Temu Rasa 2026"
-   git branch -M main
-   git remote add origin https://github.com/ahhrahmad/KKN-Portofolio.git
-   git push -u origin main
-   ```
-
-3. Buka **Settings → Pages**.
-4. Bagian *Build and deployment*:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / `/ (root)`
-5. Tunggu 1–2 menit, buka `https://ahhrahmad.github.io/KKN-Portofolio/`.
+Cek status build di: **Actions** pada repo GitHub.
 
 ---
 
