@@ -109,65 +109,6 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------- Lightbox ---------- */
-  var galleryItems = [].slice.call(doc.querySelectorAll('[data-lightbox]'));
-  var lightbox = doc.getElementById('lightbox');
-  var lbImg = doc.getElementById('lightbox-img');
-  var lbCaption = doc.getElementById('lightbox-caption');
-  var lbClose = doc.getElementById('lightbox-close');
-  var lbPrev = doc.getElementById('lightbox-prev');
-  var lbNext = doc.getElementById('lightbox-next');
-  var lbIndex = 0;
-  var lastFocus = null;
-
-  function renderLightbox() {
-    var item = galleryItems[lbIndex];
-    var img = item.querySelector('img');
-    var caption = item.getAttribute('data-caption') || '';
-    lbImg.src = img.getAttribute('src');
-    lbImg.alt = img.getAttribute('alt') || '';
-    lbCaption.textContent = caption + ' · ' + (lbIndex + 1) + ' / ' + galleryItems.length;
-  }
-
-  function openLightbox(i) {
-    lbIndex = i;
-    lastFocus = doc.activeElement;
-    renderLightbox();
-    lightbox.hidden = false;
-    doc.body.classList.add('no-scroll');
-    lbClose.focus();
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    doc.body.classList.remove('no-scroll');
-    if (lastFocus) lastFocus.focus();
-  }
-
-  function stepLightbox(dir) {
-    lbIndex = (lbIndex + dir + galleryItems.length) % galleryItems.length;
-    renderLightbox();
-  }
-
-  galleryItems.forEach(function (item, i) {
-    item.addEventListener('click', function () { openLightbox(i); });
-  });
-
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', function () { stepLightbox(-1); });
-  lbNext.addEventListener('click', function () { stepLightbox(1); });
-
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  doc.addEventListener('keydown', function (e) {
-    if (lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft') stepLightbox(-1);
-    else if (e.key === 'ArrowRight') stepLightbox(1);
-  });
-
   /* ---------- Footer year ---------- */
   var yearEl = doc.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

@@ -55,6 +55,7 @@
         <a href="#tim">Tim</a>
         <a href="#galeri">Galeri</a>
         <a href="#kontak">Kontak</a>
+        <a class="nav-ig-mobile" href="https://www.instagram.com/kkn.temurasa26_/" target="_blank" rel="noopener">Instagram ↗</a>
       </nav>
 
       <div class="nav-actions">
@@ -447,6 +448,11 @@
             <h3>Nama Anggota</h3>
             <p>Logistik</p>
           </article>
+          <article class="team-card" data-reveal data-delay="160">
+            <span class="avatar" aria-hidden="true">K</span>
+            <h3>Nama Anggota</h3>
+            <p>Koordinator Konsumsi</p>
+          </article>
         </div>
         <p class="team-note" data-reveal>Nama dan foto anggota akan diperbarui menjelang penerjunan.</p>
       </div>
@@ -462,30 +468,48 @@
         </div>
 
         <div class="gallery-grid">
-          <button class="gallery-item" type="button" data-lightbox data-caption="Dokumentasi kegiatan 01" data-reveal>
-            <img src="images/galeri-1.svg" alt="Placeholder dokumentasi kegiatan 01" loading="lazy" width="800" height="600">
-            <span class="gallery-overlay"><span>Lihat foto</span></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-caption="Dokumentasi kegiatan 02" data-reveal data-delay="40">
-            <img src="images/galeri-2.svg" alt="Placeholder dokumentasi kegiatan 02" loading="lazy" width="800" height="600">
-            <span class="gallery-overlay"><span>Lihat foto</span></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-caption="Dokumentasi kegiatan 03" data-reveal data-delay="80">
-            <img src="images/galeri-3.svg" alt="Placeholder dokumentasi kegiatan 03" loading="lazy" width="800" height="600">
-            <span class="gallery-overlay"><span>Lihat foto</span></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-caption="Dokumentasi kegiatan 04" data-reveal>
-            <img src="images/galeri-4.svg" alt="Placeholder dokumentasi kegiatan 04" loading="lazy" width="800" height="600">
-            <span class="gallery-overlay"><span>Lihat foto</span></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-caption="Dokumentasi kegiatan 05" data-reveal data-delay="40">
-            <img src="images/galeri-5.svg" alt="Placeholder dokumentasi kegiatan 05" loading="lazy" width="800" height="600">
-            <span class="gallery-overlay"><span>Lihat foto</span></span>
-          </button>
-          <button class="gallery-item" type="button" data-lightbox data-caption="Dokumentasi kegiatan 06" data-reveal data-delay="80">
-            <img src="images/galeri-6.svg" alt="Placeholder dokumentasi kegiatan 06" loading="lazy" width="800" height="600">
-            <span class="gallery-overlay"><span>Lihat foto</span></span>
-          </button>
+          <a class="gallery-item" href="kegiatan.html?id=1" data-reveal>
+            <img src="images/galeri-1.svg" alt="Dokumentasi kegiatan belajar bersama anak-anak" loading="lazy" width="800" height="600">
+            <span class="gallery-overlay">
+              <span class="gallery-title">Rumah Belajar Temu Rasa</span>
+              <span class="gallery-cta">Lihat kegiatan →</span>
+            </span>
+          </a>
+          <a class="gallery-item" href="kegiatan.html?id=2" data-reveal data-delay="40">
+            <img src="images/galeri-2.svg" alt="Dokumentasi kegiatan posyandu bersama warga" loading="lazy" width="800" height="600">
+            <span class="gallery-overlay">
+              <span class="gallery-title">Posyandu Sehat Bersama</span>
+              <span class="gallery-cta">Lihat kegiatan →</span>
+            </span>
+          </a>
+          <a class="gallery-item" href="kegiatan.html?id=3" data-reveal data-delay="80">
+            <img src="images/galeri-3.svg" alt="Dokumentasi pendampingan UMKM desa" loading="lazy" width="800" height="600">
+            <span class="gallery-overlay">
+              <span class="gallery-title">UMKM Naik Kelas</span>
+              <span class="gallery-cta">Lihat kegiatan →</span>
+            </span>
+          </a>
+          <a class="gallery-item" href="kegiatan.html?id=4" data-reveal>
+            <img src="images/galeri-4.svg" alt="Dokumentasi kegiatan keagamaan bersama warga" loading="lazy" width="800" height="600">
+            <span class="gallery-overlay">
+              <span class="gallery-title">Ngaji &amp; Kajian Rutin</span>
+              <span class="gallery-cta">Lihat kegiatan →</span>
+            </span>
+          </a>
+          <a class="gallery-item" href="kegiatan.html?id=5" data-reveal data-delay="40">
+            <img src="images/galeri-5.svg" alt="Dokumentasi kerja bakti dan penghijauan desa" loading="lazy" width="800" height="600">
+            <span class="gallery-overlay">
+              <span class="gallery-title">Desa Bersih &amp; Hijau</span>
+              <span class="gallery-cta">Lihat kegiatan →</span>
+            </span>
+          </a>
+          <a class="gallery-item" href="kegiatan.html?id=6" data-reveal data-delay="80">
+            <img src="images/galeri-6.svg" alt="Dokumentasi tim media saat meliput kegiatan" loading="lazy" width="800" height="600">
+            <span class="gallery-overlay">
+              <span class="gallery-title">Dokumentasi &amp; Publikasi</span>
+              <span class="gallery-cta">Lihat kegiatan →</span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -563,23 +587,6 @@
       <p class="footer-credit">© <span id="year">2026</span> KKN Temu Rasa. Dibuat dengan sepenuh rasa.</p>
     </div>
   </footer>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto" hidden>
-    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-    </button>
-    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-    </button>
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="">
-      <figcaption id="lightbox-caption"></figcaption>
-    </figure>
-    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-    </button>
-  </div>
 
   <script src="assets/js/main.js"></script>
 </body>

@@ -11,10 +11,13 @@ Dibuat statis (HTML + CSS + JS, tanpa build tool) — tinggal push, langsung onl
 
 ```
 .
-├── index.html              # Seluruh halaman
+├── index.html              # Beranda
+├── kegiatan.html           # Halaman detail kegiatan (galeri)
 ├── assets/
 │   ├── css/style.css       # Design system + dark mode
-│   └── js/main.js          # Interaksi (menu, tema, lightbox, animasi)
+│   └── js/
+│       ├── main.js         # Interaksi (menu, tema, animasi)
+│       └── kegiatan.js     # Data + render halaman detail kegiatan
 ├── images/
 │   ├── logo.jpg            # Logo kelompok
 │   └── galeri-*.svg        # Placeholder galeri
@@ -56,25 +59,45 @@ Cek status build di: **Actions** pada repo GitHub.
 
 | Lokasi | Ganti dengan |
 |--------|--------------|
-| `index.html` → seksi **Tim** | Nama & foto anggota asli |
+| `index.html` → seksi **Tim** | Nama & foto 9 anggota asli |
 | `images/galeri-*.svg` | Foto dokumentasi asli (`.jpg`/`.webp`) |
 | `index.html` → atribut `src` galeri | Sesuaikan nama file foto baru |
-| `data-caption` galeri | Keterangan foto |
+| `assets/js/kegiatan.js` | Judul, tanggal, lokasi, dan deskripsi tiap kegiatan |
 | Link TikTok (kontak + footer) | Akun TikTok resmi kelompok |
 | `images/logo.jpg` | Logo versi resolusi tinggi (opsional) |
 
-### Mengganti foto galeri
+### Mengganti foto & cerita kegiatan
 
-Simpan foto di `images/`, lalu ubah di `index.html`:
+Foto dan cerita detail diatur dari dua tempat:
 
-```html
-<button class="gallery-item" type="button" data-lightbox data-caption="Bimbel di Desa Banglarangan">
-  <img src="images/kegiatan-1.jpg" alt="Kegiatan bimbel bersama anak-anak" loading="lazy" width="800" height="600">
-  ...
-```
+1. **`index.html`** — kartu galeri di beranda:
+   ```html
+   <a class="gallery-item" href="kegiatan.html?id=1" data-reveal>
+     <img src="images/kegiatan-1.jpg" alt="Kegiatan bimbel bersama anak-anak" loading="lazy" width="800" height="600">
+     <span class="gallery-overlay">
+       <span class="gallery-title">Rumah Belajar Temu Rasa</span>
+       <span class="gallery-cta">Lihat kegiatan →</span>
+     </span>
+   </a>
+   ```
+2. **`assets/js/kegiatan.js`** — isi halaman detail (judul, tanggal, lokasi, deskripsi, dan path gambar):
+   ```js
+   {
+     id: 1,
+     judul: "Rumah Belajar Temu Rasa",
+     kategori: "Pendidikan",
+     tanggal: "Desember 2026",
+     lokasi: "Desa Banglarangan",
+     gambar: "images/kegiatan-1.jpg",
+     alt: "Anak-anak belajar bersama mahasiswa KKN",
+     deskripsi: ["Paragraf pertama...", "Paragraf kedua..."]
+   }
+   ```
 
-Usahakan foto landscape 4:3, lebar ±800–1200 px, sudah dikompres
-(contoh: [squoosh.app](https://squoosh.app)).
+Nomor `id` harus sama antara link di beranda dan data di `kegiatan.js`.
+
+Usahakan foto landscape 4:3 (beranda) atau 16:9 (halaman detail), lebar ±800–1200 px,
+sudah dikompres (contoh: [squoosh.app](https://squoosh.app)).
 
 ---
 
@@ -97,5 +120,5 @@ Ubah nilai itu dan seluruh situs ikut menyesuaikan.
 - Responsif (mobile → desktop), menu mobile
 - Dark / light mode (tersimpan di browser)
 - Animasi scroll reveal & marquee
-- Lightbox galeri (klik foto, navigasi ←/→, Esc untuk tutup)
+- Galeri dengan halaman detail kegiatan (foto, tanggal, lokasi, cerita)
 - Tanpa dependency — murni HTML/CSS/JS
