@@ -1288,9 +1288,18 @@ body.loaded .loader {
 @media (max-width: 640px) {
   .container { width: min(var(--container), 100% - 2rem); }
   .hero { padding-top: 140px; padding-bottom: 80px; }
+  .hero-copy { margin-top: 2.25rem; }
   .hero-cta .btn { flex: 1 1 auto; }
-  .float-chip { display: none; }
   .logo-stage { width: clamp(190px, 52vw, 250px); }
+  .float-chip {
+    display: inline-flex;
+    font-size: 0.68rem;
+    padding: 0.4rem 0.65rem;
+    gap: 0.25rem;
+  }
+  .float-chip strong { font-size: 0.9rem; }
+  .chip-tl { top: 2%; left: -16%; }
+  .chip-br { bottom: 4%; right: -16%; }
   .ring-outer { inset: -14px; }
   .ring-dashed { inset: -30px; }
   .marquee { padding: 0.95rem 0; }
