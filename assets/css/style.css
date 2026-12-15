@@ -1287,7 +1287,7 @@ body.loaded .loader {
 
 @media (max-width: 640px) {
   .container { width: min(var(--container), 100% - 2rem); }
-  .hero { padding-top: 132px; padding-bottom: 80px; }
+  .hero { padding-top: 140px; padding-bottom: 80px; }
   .hero-cta .btn { flex: 1 1 auto; }
   .float-chip { display: none; }
   .logo-stage { width: clamp(190px, 52vw, 250px); }
