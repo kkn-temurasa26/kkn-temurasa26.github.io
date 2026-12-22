@@ -20,6 +20,7 @@ Dibuat statis (HTML + CSS + JS, tanpa build tool) — tinggal push, langsung onl
 │       └── kegiatan.js     # Data + render halaman detail kegiatan
 ├── images/
 │   ├── logo.jpg            # Logo kelompok
+│   ├── tim/*.jpg           # Foto 9 anggota
 │   └── galeri-*.svg        # Placeholder galeri
 └── README.md
 ```
@@ -59,7 +60,7 @@ Cek status build di: **Actions** pada repo GitHub.
 
 | Lokasi | Ganti dengan |
 |--------|--------------|
-| `index.html` → seksi **Tim** | Nama & foto 9 anggota asli |
+| `images/tim/*.jpg` | Foto anggota (sudah terisi; kotak 400×400, crop setengah badan) |
 | `images/galeri-*.svg` | Foto dokumentasi asli (`.jpg`/`.webp`) |
 | `index.html` → atribut `src` galeri | Sesuaikan nama file foto baru |
 | `assets/js/kegiatan.js` | Judul, tanggal, lokasi, dan deskripsi tiap kegiatan |

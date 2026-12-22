@@ -914,16 +914,12 @@ body.loaded .loader {
 }
 .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
 .avatar {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 76px;
   height: 76px;
   margin: 0 auto 0.9rem;
   border-radius: 50%;
-  font-family: "Sora", sans-serif;
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: #fff;
+  object-fit: cover;
   background: linear-gradient(135deg, var(--steel), var(--navy));
   box-shadow: 0 14px 30px -16px rgba(28, 58, 94, 0.65);
 }
