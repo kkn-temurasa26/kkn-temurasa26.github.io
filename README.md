@@ -64,7 +64,7 @@ Cek status build di: **Actions** pada repo GitHub.
 | `images/galeri-*.svg` | Foto dokumentasi asli (`.jpg`/`.webp`) |
 | `index.html` → atribut `src` galeri | Sesuaikan nama file foto baru |
 | `assets/js/kegiatan.js` | Judul, tanggal, lokasi, dan deskripsi tiap kegiatan |
-| Link TikTok (kontak + footer) | Akun TikTok resmi kelompok |
+| Link TikTok (kontak + footer) | Sudah terisi: `@kkn.temurasa26_4` |
 | `images/logo.jpg` | Logo versi resolusi tinggi (opsional) |
 
 ### Mengganti foto & cerita kegiatan
