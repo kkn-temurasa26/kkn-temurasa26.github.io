@@ -64,7 +64,7 @@ Cek status build di: **Actions** pada repo GitHub.
 | `images/galeri/*.svg` | Foto dokumentasi asli tiap minggu (`.jpg`/`.webp`) |
 | `index.html` → kartu galeri | Cover dan judul 4 kartu minggu |
 | `assets/js/kegiatan.js` | Judul, tanggal, lokasi, deskripsi, dan daftar foto tiap minggu |
-| Link TikTok (kontak + footer) | Sudah terisi: `@kkn.temurasa26_4` |
+| Link Instagram & TikTok (kartu kontak) | Sudah terisi: Instagram `@kkn.temurasa26_`, TikTok `@kkn.temurasa26_4` |
 | `images/logo.jpg` | Logo versi resolusi tinggi (opsional) |
 
 ### Mengganti foto & cerita kegiatan mingguan
