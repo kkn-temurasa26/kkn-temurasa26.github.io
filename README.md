@@ -21,7 +21,7 @@ Dibuat statis (HTML + CSS + JS, tanpa build tool) — tinggal push, langsung onl
 ├── images/
 │   ├── logo.jpg            # Logo kelompok
 │   ├── tim/*.jpg           # Foto 9 anggota
-│   └── galeri-*.svg        # Placeholder galeri
+│   └── galeri/*.svg        # Placeholder foto mingguan (4 minggu × 4 foto)
 └── README.md
 ```
 
@@ -61,43 +61,46 @@ Cek status build di: **Actions** pada repo GitHub.
 | Lokasi | Ganti dengan |
 |--------|--------------|
 | `images/tim/*.jpg` | Foto anggota (sudah terisi; kotak 400×400, crop setengah badan) |
-| `images/galeri-*.svg` | Foto dokumentasi asli (`.jpg`/`.webp`) |
-| `index.html` → atribut `src` galeri | Sesuaikan nama file foto baru |
-| `assets/js/kegiatan.js` | Judul, tanggal, lokasi, dan deskripsi tiap kegiatan |
+| `images/galeri/*.svg` | Foto dokumentasi asli tiap minggu (`.jpg`/`.webp`) |
+| `index.html` → kartu galeri | Cover dan judul 4 kartu minggu |
+| `assets/js/kegiatan.js` | Judul, tanggal, lokasi, deskripsi, dan daftar foto tiap minggu |
 | Link TikTok (kontak + footer) | Sudah terisi: `@kkn.temurasa26_4` |
 | `images/logo.jpg` | Logo versi resolusi tinggi (opsional) |
 
-### Mengganti foto & cerita kegiatan
+### Mengganti foto & cerita kegiatan mingguan
 
-Foto dan cerita detail diatur dari dua tempat:
+Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Foto dan cerita detail diatur dari dua tempat:
 
-1. **`index.html`** — kartu galeri di beranda:
+1. **`index.html`** — kartu galeri di beranda (cover + judul):
    ```html
    <a class="gallery-item" href="kegiatan.html?id=1" data-reveal>
-     <img src="images/kegiatan-1.jpg" alt="Kegiatan bimbel bersama anak-anak" loading="lazy" width="800" height="600">
+     <img src="images/galeri/minggu-1-1.svg" alt="Dokumentasi minggu pertama" loading="lazy" width="800" height="600">
      <span class="gallery-overlay">
-       <span class="gallery-title">Rumah Belajar Temu Rasa</span>
-       <span class="gallery-cta">Lihat kegiatan →</span>
+       <span class="gallery-week">Minggu 1</span>
+       <span class="gallery-title">Penerjunan &amp; Observasi</span>
+       <span class="gallery-cta">Lihat cerita minggu ini →</span>
      </span>
    </a>
    ```
-2. **`assets/js/kegiatan.js`** — isi halaman detail (judul, tanggal, lokasi, deskripsi, dan path gambar):
+2. **`assets/js/kegiatan.js`** — isi halaman detail (judul, tanggal, lokasi, deskripsi, daftar foto + caption):
    ```js
    {
      id: 1,
-     judul: "Rumah Belajar Temu Rasa",
-     kategori: "Pendidikan",
+     minggu: "Minggu ke-1",
+     judul: "Minggu 1 — Penerjunan & Observasi",
      tanggal: "Desember 2026",
-     lokasi: "Desa Banglarangan",
-     gambar: "images/kegiatan-1.jpg",
-     alt: "Anak-anak belajar bersama mahasiswa KKN",
-     deskripsi: ["Paragraf pertama...", "Paragraf kedua..."]
+     lokasi: "Desa Banglarangan & Kebagusan",
+     deskripsi: ["Paragraf pertama...", "Paragraf kedua..."],
+     foto: [
+       { src: "images/galeri/minggu-1-1.svg", alt: "...", caption: "Caption foto." },
+       { src: "images/galeri/minggu-1-2.svg", alt: "...", caption: "Caption foto." }
+     ]
    }
    ```
+   Foto pertama (`foto[0]`) dipakai sebagai cover besar di halaman detail; foto berikutnya tampil di grid "Momen minggu ini" lengkap dengan caption.
 
 Nomor `id` harus sama antara link di beranda dan data di `kegiatan.js`.
-
-Usahakan foto landscape 4:3 (beranda) atau 16:9 (halaman detail), lebar ±800–1200 px,
+Usahakan foto landscape (16:10 untuk cover, 4:3 untuk grid), lebar ±800–1200 px,
 sudah dikompres (contoh: [squoosh.app](https://squoosh.app)).
 
 ---
@@ -121,5 +124,5 @@ Ubah nilai itu dan seluruh situs ikut menyesuaikan.
 - Responsif (mobile → desktop), menu mobile
 - Dark / light mode (tersimpan di browser)
 - Animasi scroll reveal & marquee
-- Galeri dengan halaman detail kegiatan (foto, tanggal, lokasi, cerita)
+- Galeri mingguan 4 minggu dengan halaman detail (foto + caption, tanggal, lokasi, cerita)
 - Tanpa dependency — murni HTML/CSS/JS

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Placeholder dokumentasi Minggu 2 foto 03">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1D31"/>
+      <stop offset="1" stop-color="#1C3A5E"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="62%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#3D7BB5" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#3D7BB5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#halo)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+  <path d="M0 335 150 243 262 305 396 205 528 298 650 238 800 293V500H0Z" fill="#16324F" opacity=".85"/>
+  <path d="M0 377 130 293 246 358 372 272 512 358 642 297 800 350V500H0Z" fill="#0C1A2C"/>
+
+  <g stroke="#6FA3D2" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M-20 386c60-18 120 18 180 0s120 18 180 0 120 18 180 0 120 18 180 0 120 18 180 0"/>
+    <path d="M-20 420c60-18 120 18 180 0s120 18 180 0 120 18 180 0 120 18 180 0 120 18 180 0"/>
+  </g>
+
+  <g font-family="Sora, 'Segoe UI', sans-serif">
+    <text x="80" y="102" fill="#EAF1F9" fill-opacity=".72" font-size="19" letter-spacing="9">MINGGU 2</text>
+    <text x="80" y="134" fill="#EAF1F9" fill-opacity=".45" font-size="14" letter-spacing="4">FOTO 03 · KKN TEMU RASA 2026</text>
+    <text x="72" y="276" fill="#6FA3D2" fill-opacity=".92" font-size="128" font-weight="800" letter-spacing="-4">03</text>
+    <text x="712" y="110" fill="#6FA3D2" font-size="24">&#10022;</text>
+  </g>
+</svg>
