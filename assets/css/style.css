@@ -667,6 +667,7 @@ body.loaded .loader {
   border-top: 1px solid var(--border);
 }
 .about-details div { display: flex; flex-direction: column; gap: 0.1rem; }
+.about-details div:last-child { grid-column: 1 / -1; }
 .about-details dt {
   font-size: 0.68rem;
   font-weight: 700;
@@ -679,8 +680,6 @@ body.loaded .loader {
   font-size: 0.9rem;
   font-weight: 600;
 }
-.about-details dd a { color: var(--accent); text-decoration: none; }
-.about-details dd a:hover { text-decoration: underline; }
 
 .stats {
   display: grid;
