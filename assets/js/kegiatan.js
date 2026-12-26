@@ -8,7 +8,6 @@
 var KEGIATAN = [
   {
     id: 1,
-    minggu: "",
     judul: "Minggu 1",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
@@ -143,8 +142,7 @@ var KEGIATAN = [
   },
   {
     id: 2,
-    minggu: "Minggu ke-2",
-    judul: "Minggu 2 — Belajar & Tumbuh Bersama",
+    judul: "Minggu 2",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
     deskripsi: [
@@ -161,8 +159,7 @@ var KEGIATAN = [
   },
   {
     id: 3,
-    minggu: "Minggu ke-3",
-    judul: "Minggu 3 — Kreatif & Mandiri",
+    judul: "Minggu 3",
     tanggal: "Desember 2026 — Januari 2027",
     lokasi: "Desa Banglarangan & Kebagusan",
     deskripsi: [
@@ -179,8 +176,7 @@ var KEGIATAN = [
   },
   {
     id: 4,
-    minggu: "Minggu ke-4",
-    judul: "Minggu 4 — Bersih, Hijau & Penutup",
+    judul: "Minggu 4",
     tanggal: "Januari 2027",
     lokasi: "Desa Banglarangan & Kebagusan",
     deskripsi: [
@@ -227,9 +223,6 @@ var KEGIATAN = [
   var body = document.getElementById('kegiatan-body');
   var hariEl = document.getElementById('kegiatan-hari');
 
-  var kategoriEl = document.getElementById('kegiatan-kategori');
-  if (data.minggu) kategoriEl.textContent = data.minggu;
-  else kategoriEl.hidden = true;
   document.getElementById('kegiatan-lokasi').textContent = data.lokasi;
   document.getElementById('kegiatan-judul').textContent = data.judul;
   document.getElementById('kegiatan-meta').textContent = data.tanggal;

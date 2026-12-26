@@ -63,7 +63,7 @@ Cek status build di: **Actions** pada repo GitHub.
 | `images/tim/*.jpg` | Foto anggota (sudah terisi; kotak 400×400, crop setengah badan) |
 | `images/galeri/minggu-1/` | Foto asli Minggu 1 (26 JPG per hari) + cover kolase `cover.jpg` |
 | `images/galeri/*.svg` | Placeholder cover & foto Minggu 2–4 |
-| `index.html` → kartu galeri | Cover dan judul 4 kartu minggu |
+| `index.html` → kartu galeri | Cover 4 kartu minggu |
 | `assets/js/kegiatan.js` | Judul, tanggal, lokasi, deskripsi, dan daftar foto tiap minggu |
 | Link Instagram & TikTok (kartu kontak) | Sudah terisi: Instagram `@kkn.temurasa26_`, TikTok `@kkn.temurasa26_4` |
 | `images/logo.jpg` | Logo versi resolusi tinggi (opsional) |
@@ -80,13 +80,14 @@ Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Cover kartu diatur di
     ...
   </a>
   ```
-- **Detail (`assets/js/kegiatan.js`)** — setiap minggu punya dua format data:
+- **Detail (`assets/js/kegiatan.js`)** — semua minggu cukup memakai judul
+  `"Minggu 1"`–`"Minggu 4"`; chip lokasi tampil di halaman detail. Tersedia dua
+  format data:
 
   **Format per hari (dipakai Minggu 1)** — foto dulu, cerita singkat di bawahnya:
   ```js
   {
     id: 1,
-    minggu: "",
     judul: "Minggu 1",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
@@ -106,16 +107,15 @@ Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Cover kartu diatur di
   }
   ```
   Halaman detail Minggu 1 tidak menampilkan cover besar (cover hanya di kartu
-  beranda). `width`/`height` harus sesuai foto; foto tampil utuh sesuai orientasi
-  (2 kolom desktop, 1 kolom mobile, maks tinggi 520 px). `minggu` dikosongkan
-  agar chip minggu tidak tampil dobel; chip lokasi tetap tampil.
+  beranda). `width`/`height` harus sesuai foto. Semua foto tampil seragam dalam
+  kotak 4:3 (`object-fit: cover`); potongan 2 foto tampil 2 kolom di desktop /
+  1 kolom di mobile, sedangkan 1 foto selebar kolom.
 
   **Format biasa (dipakai Minggu 2–4)** — cover besar + paragraf + grid caption:
   ```js
   {
     id: 2,
-    minggu: "Minggu ke-2",
-    judul: "Minggu 2 — Belajar & Tumbuh Bersama",
+    judul: "Minggu 2",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
     deskripsi: ["Paragraf pertama...", "Paragraf kedua..."],
