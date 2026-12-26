@@ -43,19 +43,19 @@ var KEGIATAN = [
   {
     id: 3,
     minggu: "Minggu ke-3",
-    judul: "Minggu 3 — Sehat & Mandiri",
+    judul: "Minggu 3 — Kreatif & Mandiri",
     tanggal: "Desember 2026 — Januari 2027",
     lokasi: "Desa Banglarangan & Kebagusan",
     deskripsi: [
-      "Minggu ketiga kami fokus pada kesehatan dan kemandirian warga. Bersama kader posyandu, kami mendampingi penimbangan, pendataan, dan penyuluhan gizi untuk ibu serta balita.",
-      "Tak jauh dari situ, pelaku UMKM desa diajak mempercantik kemasan, memotret produk, dan mencoba pemasaran lewat media sosial.",
-      "Dua kegiatan ini berangkat dari hal yang sama: merawat warga dan menghidupkan potensi yang sudah ada di desa."
+      "Minggu ketiga kami fokus mendampingi pelaku UMKM desa untuk naik kelas. Bersama warga, kami melihat potensi produk lokal yang sudah ada dan mencari cara agar lebih dikenal.",
+      "Pelaku UMKM diajak mempercantik kemasan, memotret produk dengan pencahayaan sederhana, dan mencoba memasarkan lewat media sosial.",
+      "Dari kemasan yang lebih rapi sampai foto produk yang lebih menarik, minggu ini mengingatkan bahwa produk warga sudah punya nilai — tinggal dibantu lebih percaya diri dan dikenal lebih luas."
     ],
     foto: [
-      { src: "images/galeri/minggu-3-1.svg", alt: "Pendampingan kegiatan Posyandu bersama kader dan warga", caption: "Pendampingan kegiatan Posyandu bersama kader dan warga." },
-      { src: "images/galeri/minggu-3-2.svg", alt: "Penyuluhan gizi dan pola hidup sehat", caption: "Penyuluhan gizi dan pola hidup sehat untuk ibu dan balita." },
-      { src: "images/galeri/minggu-3-3.svg", alt: "Sesi foto produk untuk pelaku UMKM desa", caption: "Sesi foto produk untuk pelaku UMKM desa." },
-      { src: "images/galeri/minggu-3-4.svg", alt: "Diskusi kemasan dan pemasaran digital bersama warga", caption: "Diskusi kemasan dan pemasaran digital bersama warga." }
+      { src: "images/galeri/minggu-3-1.svg", alt: "Pendampingan pelaku UMKM desa bersama mahasiswa KKN", caption: "Pendampingan pelaku UMKM desa untuk naik kelas." },
+      { src: "images/galeri/minggu-3-2.svg", alt: "Sesi foto produk untuk pelaku UMKM desa", caption: "Sesi foto produk untuk pelaku UMKM desa." },
+      { src: "images/galeri/minggu-3-3.svg", alt: "Diskusi kemasan dan branding produk bersama warga", caption: "Diskusi kemasan dan branding produk bersama warga." },
+      { src: "images/galeri/minggu-3-4.svg", alt: "Pendampingan pemasaran digital lewat media sosial", caption: "Pendampingan pemasaran digital lewat media sosial." }
     ]
   },
   {
