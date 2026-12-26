@@ -944,6 +944,12 @@ body.loaded .loader {
   transition: transform 0.7s var(--ease);
 }
 .gallery-item:hover img { transform: scale(1.06); }
+.gallery-item--kolase:hover img { transform: none; }
+.gallery-item--kolase:hover,
+.gallery-item--kolase:focus-visible {
+  translate: 0 -4px;
+  box-shadow: var(--shadow);
+}
 .gallery-overlay {
   position: absolute;
   inset: 0;
@@ -1319,6 +1325,15 @@ body.loaded .loader {
   opacity: 1;
   transform: none;
   will-change: auto;
+}
+/* Kartu kolase: tetap animasi reveal, tambah transisi angkat kartu */
+.gallery-item.gallery-item--kolase {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease),
+    translate 0.3s var(--ease),
+    box-shadow 0.3s ease;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 /* ---------- Responsive ---------- */
