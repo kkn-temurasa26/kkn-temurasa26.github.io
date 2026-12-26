@@ -8,8 +8,8 @@
 var KEGIATAN = [
   {
     id: 1,
-    minggu: "Minggu ke-1",
-    judul: "Minggu 1 — Penerjunan & Observasi",
+    minggu: "",
+    judul: "Minggu 1",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
     hari: [
@@ -227,7 +227,9 @@ var KEGIATAN = [
   var body = document.getElementById('kegiatan-body');
   var hariEl = document.getElementById('kegiatan-hari');
 
-  document.getElementById('kegiatan-kategori').textContent = data.minggu;
+  var kategoriEl = document.getElementById('kegiatan-kategori');
+  if (data.minggu) kategoriEl.textContent = data.minggu;
+  else kategoriEl.hidden = true;
   document.getElementById('kegiatan-lokasi').textContent = data.lokasi;
   document.getElementById('kegiatan-judul').textContent = data.judul;
   document.getElementById('kegiatan-meta').textContent = data.tanggal;

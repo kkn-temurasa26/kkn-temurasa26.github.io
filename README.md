@@ -86,8 +86,8 @@ Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Cover kartu diatur di
   ```js
   {
     id: 1,
-    minggu: "Minggu ke-1",
-    judul: "Minggu 1 — Penerjunan & Observasi",
+    minggu: "",
+    judul: "Minggu 1",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
     hari: [
@@ -107,7 +107,8 @@ Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Cover kartu diatur di
   ```
   Halaman detail Minggu 1 tidak menampilkan cover besar (cover hanya di kartu
   beranda). `width`/`height` harus sesuai foto; foto tampil utuh sesuai orientasi
-  (2 kolom desktop, 1 kolom mobile, maks tinggi 520 px).
+  (2 kolom desktop, 1 kolom mobile, maks tinggi 520 px). `minggu` dikosongkan
+  agar chip minggu tidak tampil dobel; chip lokasi tetap tampil.
 
   **Format biasa (dipakai Minggu 2–4)** — cover besar + paragraf + grid caption:
   ```js

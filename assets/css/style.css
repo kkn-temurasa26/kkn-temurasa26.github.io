@@ -296,6 +296,7 @@ body.loaded .loader {
   letter-spacing: 0.03em;
   color: var(--muted);
 }
+.chip[hidden] { display: none; }
 .chip .dot {
   width: 7px;
   height: 7px;
