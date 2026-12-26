@@ -1,7 +1,9 @@
 /* ============================================================
    Data galeri mingguan KKN Temu Rasa 2026
-   Edit di file ini untuk mengganti foto, judul, dan deskripsi
-   tiap minggu. Foto pertama dipakai sebagai cover di halaman detail.
+   Edit di file ini untuk mengganti foto, judul, dan cerita
+   tiap minggu. Minggu 1 memakai struktur hari → potongan
+   (foto dulu, cerita singkat di bawahnya). Minggu lain memakai
+   foto[0] sebagai cover + deskripsi + grid foto.
    ============================================================ */
 var KEGIATAN = [
   {
@@ -10,16 +12,133 @@ var KEGIATAN = [
     judul: "Minggu 1 — Penerjunan & Observasi",
     tanggal: "Desember 2026",
     lokasi: "Desa Banglarangan & Kebagusan",
-    deskripsi: [
-      "Minggu pertama diawali dengan penerjunan anggota di Desa Banglarangan dan Desa Kebagusan, Kecamatan Ampelgading, Pemalang. Kami berkenalan dengan perangkat desa, tokoh masyarakat, dan warga sekitar posko.",
-      "Bersama perangkat desa, kami melakukan observasi sederhana untuk memetakan kebutuhan, potensi, serta kegiatan yang bisa dikerjakan selama masa pengabdian.",
-      "Minggu ini menjadi pintu pembuka: membangun kepercayaan, mendengarkan cerita warga, dan menyiapkan langkah agar program kerja benar-benar bermanfaat bagi desa."
-    ],
-    foto: [
-      { src: "images/galeri/minggu-1-1.svg", alt: "Penerjunan anggota KKN Temu Rasa di Desa Banglarangan dan Kebagusan", caption: "Penerjunan anggota KKN Temu Rasa di Desa Banglarangan & Kebagusan." },
-      { src: "images/galeri/minggu-1-2.svg", alt: "Silaturahmi dengan perangkat desa", caption: "Silaturahmi dan koordinasi awal dengan perangkat desa." },
-      { src: "images/galeri/minggu-1-3.svg", alt: "Observasi lingkungan dan potensi desa", caption: "Observasi lingkungan dan pemetaan potensi desa." },
-      { src: "images/galeri/minggu-1-4.svg", alt: "Penyusunan rencana program bersama warga", caption: "Menyusun rencana program bersama warga." }
+    hari: [
+      {
+        nama: "Hari 1",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-1/IMG_8176.jpg", alt: "Foto bersama tim KKN Temu Rasa dan Bapak Ki beserta jajaran pengurus Kelompok Banglarangan 3", width: 1600, height: 1200 },
+              { src: "images/galeri/minggu-1/hari-1/IMG_8177.jpg", alt: "Foto bersama tim KKN Temu Rasa dan pengurus Kelompok Banglarangan 3 dengan pose finger heart", width: 1600, height: 1200 }
+            ],
+            cerita: "Temu ramah dengan Bapak Ki dan jajaran pengurus Kelompok Banglarangan 3. Langkah awal memperkuat silaturahmi dan kolaborasi demi kelancaran pengabdian ke depan!"
+          }
+        ]
+      },
+      {
+        nama: "Hari 2",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-2/IMG_8393.jpg", alt: "Foto bersama tim KKN Temu Rasa dengan Bapak Ki Kelompok Banglarangan 2", width: 1600, height: 900 }
+            ],
+            cerita: "Temu ramah dengan Bapak Ki Kelompok Banglarangan 2. Menyatukan visi dan mempererat silaturahmi demi kelancaran program pengabdian ke depan!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-2/IMG_8411.jpg", alt: "Swafoto tim KKN Temu Rasa di depan gedung SMA Generasi Unggul", width: 1200, height: 1600 }
+            ],
+            cerita: "Mengenal lebih dekat lingkungan pendidikan di Banglarangan. Berkesempatan melakukan kunjungan dan melihat langsung suasana serta fasilitas di SMA Generasi Unggul. Lingkungan belajar yang nyaman, asri, dan penuh semangat positif untuk mencetak generasi berprestasi."
+          }
+        ]
+      },
+      {
+        nama: "Hari 3",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-3/IMG_8486.jpg", alt: "Foto bersama tim KKN Temu Rasa dan peserta ngaji muda-mudi Pemalang Timur", width: 1600, height: 900 },
+              { src: "images/galeri/minggu-1/hari-3/IMG_8489.jpg", alt: "Swafoto tim KKN Temu Rasa bersama peserta ngaji muda-mudi Pemalang Timur", width: 1600, height: 900 }
+            ],
+            cerita: "Mempererat ukhuwah dan menimba ilmu bersama generasi muda. Alhamdulillah, berkesempatan hadir dan bersilaturahmi dalam kegiatan ngaji muda-mudi daerah Pemalang Timur. Suasana hangat, penuh semangat kebersamaan, dan menjadi pengingat untuk terus bertumbuh dalam kebaikan. Semoga istiqomah!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-3/IMG_8586.jpg", alt: "Foto bersama tim KKN Temu Rasa dengan Bapak Ki dan pengurus Kelompok Kebagusan", width: 1600, height: 1200 },
+              { src: "images/galeri/minggu-1/hari-3/IMG_8587.jpg", alt: "Foto bersama tim KKN Temu Rasa dengan Bapak Ki dan pengurus Kelompok Kebagusan dengan pose ceria", width: 1600, height: 1200 }
+            ],
+            cerita: "Silaturahmi dan temu ramah bersama Bapak Ki serta jajaran pengurus Kelompok Kebagusan. Siap bersinergi dan berkolaborasi demi kelancaran pengabdian ke depan!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-3/IMG_8638.jpg", alt: "Swafoto tim KKN Temu Rasa bersama Mas Kiki, Ketua Muda-Mudi Daerah Pemalang Timur", width: 1200, height: 1600 },
+              { src: "images/galeri/minggu-1/hari-3/IMG_8640.jpg", alt: "Swafoto tim KKN Temu Rasa dan Mas Kiki dengan pose gembira", width: 1200, height: 1600 }
+            ],
+            cerita: "Temu tawa dan silaturahmi santai bareng Mas Kiki sebagai Ketua Muda-Mudi Daerah Pemalang Timur. Menyambung keakraban sekaligus membahas peluang kolaborasi seru ke depannya!"
+          }
+        ]
+      },
+      {
+        nama: "Hari 4",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-4/IMG_8765.jpg", alt: "Foto bersama tim KKN Temu Rasa dan Bu Amalia di UMKM Bakery", width: 1600, height: 900 },
+              { src: "images/galeri/minggu-1/hari-4/IMG_8766.jpg", alt: "Foto bersama tim KKN Temu Rasa dan Bu Amalia di ruang produksi UMKM Bakery", width: 1600, height: 900 }
+            ],
+            cerita: "Belajar langsung dari pelaku usaha lokal yang menginspirasi! Berkesempatan melakukan kunjungan ke UMKM Bakery milik Bu Amalia. Melihat langsung proses produksi, bertukar cerita tentang perjuangan merintis usaha, sekaligus menggali potensi pengembangan UMKM lokal. Terima kasih atas ilmu dan sambutan hangatnya, Bu!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-4/IMG_8824.jpg", alt: "Foto bersama tim KKN Temu Rasa, Bapak Ki, dan Ibu Ki di depan rumah", width: 1600, height: 1200 },
+              { src: "images/galeri/minggu-1/hari-4/IMG_8830.jpg", alt: "Swafoto tim KKN Temu Rasa bersama Bapak Ki dan Ibu Ki", width: 1600, height: 1200 }
+            ],
+            cerita: "Menyambung silaturahmi dan memohon doa restu di tanah pengabdian. Kegiatan temu ramah bersama Bapak Ki dan Ibu Ki Daerah Pemalang Timur berlangsung penuh kehangatan dan kekeluargaan. Terima kasih atas sambutan hangat, arahan, serta nasihat berharga bagi kami selama menjalankan pengabdian."
+          }
+        ]
+      },
+      {
+        nama: "Hari 5",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-5/IMG_8950.jpg", alt: "Foto bersama tim KKN Temu Rasa dan konsultan keuangan Firman Happy di kafe", width: 1600, height: 900 },
+              { src: "images/galeri/minggu-1/hari-5/IMG_8982.jpg", alt: "Foto bersama tim KKN Temu Rasa bersama Firman Happy di dalam ruangan", width: 900, height: 1600 }
+            ],
+            cerita: "Menambah wawasan dan bekal ilmu langsung dari ahlinya! Alhamdulillah, berkesempatan bertemu dan sharing ilmu yang penuh insight bersama konsultan keuangan, Bapak Dr. (Cand.) Firman Happy, S.E., M.E. Terima kasih atas ilmu, pengalaman, dan diskusi berharga seputar pengelolaan keuangan yang sangat relevan untuk bekal kami ke depan."
+          }
+        ]
+      },
+      {
+        nama: "Hari 6",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-6/IMG_9144.jpg", alt: "Foto bersama tim KKN Temu Rasa di kantor travel haji dan umroh NIKMATOUR", width: 1200, height: 1600 },
+              { src: "images/galeri/minggu-1/hari-6/IMG_9152.jpg", alt: "Foto bersama tim KKN Temu Rasa di kantor NIKMATOUR dengan pose ceria", width: 1200, height: 1600 }
+            ],
+            cerita: "Menjalin silaturahmi dan memperluas wawasan seputar layanan ibadah. Berkesempatan melakukan kunjungan ke kantor travel haji dan umroh NIKMATOUR. Terima kasih atas sambutan hangat serta sharing wawasan mengenai tata kelola layanan perjalanan ibadah yang amanah dan profesional. Semoga semakin sukses dan terus menjadi jembatan bagi para tamu Allah!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-6/IMG_9237.jpg", alt: "Foto bersama tim KKN Temu Rasa di sentra kerajinan tas rajut Ibu Atun", width: 1600, height: 900 },
+              { src: "images/galeri/minggu-1/hari-6/IMG_9238.jpg", alt: "Foto bersama tim KKN Temu Rasa sambil menunjukkan produk tas rajut Ibu Atun", width: 1600, height: 900 }
+            ],
+            cerita: "Menggali potensi ekonomi kreatif dan ketekunan di balik karya lokal. Berkesempatan melakukan kunjungan ke sentra kerajinan tangan tas rajut milik Ibu Atun. Melihat langsung ketelitian dalam setiap simpul rajutan yang menghasilkan karya bernilai seni tinggi. Terima kasih atas sambutan hangat dan ceritanya yang menginspirasi, Bu!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-6/IMG_9386.jpg", alt: "Foto bersama tim KKN Temu Rasa dan anak-anak dalam kegiatan kreasi DIY gantungan kunci", width: 1600, height: 900 },
+              { src: "images/galeri/minggu-1/hari-6/IMG_9387.jpg", alt: "Foto bersama tim KKN Temu Rasa dan anak-anak dengan hasil kreasi gantungan kunci", width: 1600, height: 900 }
+            ],
+            cerita: "Mengubah limbah plastik menjadi karya kreatif yang bernilai guna! Alhamdulillah, telah terlaksana program kerja kreasi DIY (Do It Yourself) mengolah sampah botol plastik bekas menjadi gantungan kunci yang disampaikan Meisya Ati Royani. Langkah sederhana untuk mengurangi pencemaran sampah plastik sekaligus melatih kreativitas dan potensi ekonomi kreatif!"
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-6/IMG_9435.jpg", alt: "Sosialisasi dan edukasi investasi syariah bersama peserta dan tim KKN Temu Rasa", width: 1600, height: 900 },
+              { src: "images/galeri/minggu-1/hari-6/IMG_9437.jpg", alt: "Peserta dan tim KKN Temu Rasa berpose setelah sosialisasi investasi syariah", width: 1600, height: 900 }
+            ],
+            cerita: "Membangun literasi finansial yang aman, terencana, dan sesuai prinsip syariah! Alhamdulillah, telah terlaksana program kerja sosialisasi dan edukasi mengenai investasi syariah yang disampaikan oleh Fajar Nur Rahmad. Melalui kegiatan ini, peserta diajak memahami pentingnya mengelola masa depan finansial secara halal, berkah, dan terhindar dari risiko investasi bodong."
+          },
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-6/IMG_9485.jpg", alt: "Tim KKN Temu Rasa bersama pelaku usaha sepatu online setempat", width: 1200, height: 1600 },
+              { src: "images/galeri/minggu-1/hari-6/IMG_9488.jpg", alt: "Swafoto tim KKN Temu Rasa bersama pelaku usaha sepatu online", width: 1200, height: 1600 }
+            ],
+            cerita: "Menggali potensi ekonomi digital bersama pelaku usaha sepatu. Berkesempatan melakukan kunjungan dan berdiskusi langsung dengan pelaku usaha sepatu online setempat. Belajar banyak seputar strategi pemasaran digital, manajemen stok, hingga pengiriman ke berbagai daerah. Terima kasih atas ilmu dan sambutan hangatnya!"
+          }
+        ]
+      }
     ]
   },
   {
@@ -104,44 +223,94 @@ var KEGIATAN = [
   }
 
   var data = KEGIATAN[index];
-  var photos = data.foto || [];
-  var img = document.getElementById('kegiatan-img');
-  if (photos.length) {
-    img.src = photos[0].src;
-    img.alt = photos[0].alt || data.judul;
-  }
+  var mediaEl = document.querySelector('.detail-media');
+  var body = document.getElementById('kegiatan-body');
+  var hariEl = document.getElementById('kegiatan-hari');
 
   document.getElementById('kegiatan-kategori').textContent = data.minggu;
   document.getElementById('kegiatan-lokasi').textContent = data.lokasi;
   document.getElementById('kegiatan-judul').textContent = data.judul;
   document.getElementById('kegiatan-meta').textContent = data.tanggal;
 
-  var body = document.getElementById('kegiatan-body');
-  data.deskripsi.forEach(function (paragraf) {
-    var p = document.createElement('p');
-    p.textContent = paragraf;
-    body.appendChild(p);
-  });
+  if (data.hari) {
+    if (mediaEl) mediaEl.hidden = true;
+    if (articleEl) articleEl.classList.add('is-hari');
 
-  var galeriEl = document.getElementById('kegiatan-galeri');
-  var galeriGrid = document.getElementById('kegiatan-foto');
-  if (galeriEl && galeriGrid && photos.length > 1) {
-    photos.slice(1).forEach(function (foto) {
-      var figure = document.createElement('figure');
-      var imgEl = document.createElement('img');
-      imgEl.src = foto.src;
-      imgEl.alt = foto.alt || data.judul;
-      imgEl.loading = 'lazy';
-      imgEl.decoding = 'async';
-      figure.appendChild(imgEl);
-      if (foto.caption) {
-        var cap = document.createElement('figcaption');
-        cap.textContent = foto.caption;
-        figure.appendChild(cap);
-      }
-      galeriGrid.appendChild(figure);
+    data.hari.forEach(function (hari) {
+      var section = document.createElement('section');
+      section.className = 'hari';
+
+      var heading = document.createElement('h2');
+      heading.className = 'hari-judul';
+      heading.textContent = hari.nama;
+      section.appendChild(heading);
+
+      hari.potongan.forEach(function (potongan) {
+        var item = document.createElement('div');
+        item.className = 'potongan';
+
+        var fotoWrap = document.createElement('div');
+        fotoWrap.className = 'potongan-foto' + (potongan.foto.length === 1 ? ' is-single' : '');
+        potongan.foto.forEach(function (foto) {
+          var el = document.createElement('img');
+          el.src = foto.src;
+          el.alt = foto.alt || data.judul;
+          el.width = foto.width || 1600;
+          el.height = foto.height || 1200;
+          el.loading = 'lazy';
+          el.decoding = 'async';
+          fotoWrap.appendChild(el);
+        });
+
+        var cerita = document.createElement('p');
+        cerita.className = 'potongan-cerita';
+        cerita.textContent = potongan.cerita;
+
+        item.appendChild(fotoWrap);
+        item.appendChild(cerita);
+        section.appendChild(item);
+      });
+
+      hariEl.appendChild(section);
     });
-    galeriEl.hidden = false;
+
+    hariEl.hidden = false;
+  } else {
+    var photos = data.foto || [];
+    var img = document.getElementById('kegiatan-img');
+    if (mediaEl && photos.length) {
+      img.src = photos[0].src;
+      img.alt = photos[0].alt || data.judul;
+    } else if (mediaEl) {
+      mediaEl.hidden = true;
+    }
+
+    (data.deskripsi || []).forEach(function (paragraf) {
+      var p = document.createElement('p');
+      p.textContent = paragraf;
+      body.appendChild(p);
+    });
+
+    var galeriEl = document.getElementById('kegiatan-galeri');
+    var galeriGrid = document.getElementById('kegiatan-foto');
+    if (galeriEl && galeriGrid && photos.length > 1) {
+      photos.slice(1).forEach(function (foto) {
+        var figure = document.createElement('figure');
+        var imgEl = document.createElement('img');
+        imgEl.src = foto.src;
+        imgEl.alt = foto.alt || data.judul;
+        imgEl.loading = 'lazy';
+        imgEl.decoding = 'async';
+        figure.appendChild(imgEl);
+        if (foto.caption) {
+          var cap = document.createElement('figcaption');
+          cap.textContent = foto.caption;
+          figure.appendChild(cap);
+        }
+        galeriGrid.appendChild(figure);
+      });
+      galeriEl.hidden = false;
+    }
   }
 
   document.title = data.judul + ' — KKN Temu Rasa 2026';

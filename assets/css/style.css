@@ -1113,6 +1113,9 @@ body.loaded .loader {
 }
 .detail-text p:last-child { margin-bottom: 0; }
 
+.detail-media[hidden] { display: none; }
+.detail-article.is-hari .detail-body { margin-top: 0; }
+
 .detail-gallery {
   margin-top: 2.2rem;
   padding-top: 1.8rem;
@@ -1142,6 +1145,52 @@ body.loaded .loader {
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.5;
+}
+
+.detail-hari { margin-top: 2.2rem; }
+.detail-hari[hidden] { display: none; }
+.hari + .hari { margin-top: clamp(2.6rem, 5vw, 3.6rem); }
+.hari-judul {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hari-judul::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.potongan + .potongan { margin-top: 1.8rem; }
+.potongan-foto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: start;
+  justify-items: center;
+}
+.potongan-foto.is-single { grid-template-columns: 1fr; }
+.potongan-foto img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.potongan-cerita {
+  margin: 0.9rem 0 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.85;
 }
 
 .detail-nav {
@@ -1330,4 +1379,5 @@ body.loaded .loader {
 @media (max-width: 600px) {
   .gallery-grid { grid-template-columns: 1fr; }
   .detail-gallery-grid { grid-template-columns: 1fr; }
+  .potongan-foto { grid-template-columns: 1fr; }
 }

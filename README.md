@@ -21,7 +21,7 @@ Dibuat statis (HTML + CSS + JS, tanpa build tool) — tinggal push, langsung onl
 ├── images/
 │   ├── logo.jpg            # Logo kelompok
 │   ├── tim/*.jpg           # Foto 9 anggota
-│   └── galeri/*.svg        # Placeholder foto mingguan (4 minggu × 4 foto)
+│   └── galeri/             # Cover mingguan + minggu-1/ (26 JPG + cover kolase)
 └── README.md
 ```
 
@@ -61,7 +61,8 @@ Cek status build di: **Actions** pada repo GitHub.
 | Lokasi | Ganti dengan |
 |--------|--------------|
 | `images/tim/*.jpg` | Foto anggota (sudah terisi; kotak 400×400, crop setengah badan) |
-| `images/galeri/*.svg` | Foto dokumentasi asli tiap minggu (`.jpg`/`.webp`) |
+| `images/galeri/minggu-1/` | Foto asli Minggu 1 (26 JPG per hari) + cover kolase `cover.jpg` |
+| `images/galeri/*.svg` | Placeholder cover & foto Minggu 2–4 |
 | `index.html` → kartu galeri | Cover dan judul 4 kartu minggu |
 | `assets/js/kegiatan.js` | Judul, tanggal, lokasi, deskripsi, dan daftar foto tiap minggu |
 | Link Instagram & TikTok (kartu kontak) | Sudah terisi: Instagram `@kkn.temurasa26_`, TikTok `@kkn.temurasa26_4` |
@@ -69,39 +70,67 @@ Cek status build di: **Actions** pada repo GitHub.
 
 ### Mengganti foto & cerita kegiatan mingguan
 
-Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Foto dan cerita detail diatur dari dua tempat:
+Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Cover kartu diatur di
+**`index.html`**, sedangkan isi halaman detail diatur di **`assets/js/kegiatan.js`**.
 
-1. **`index.html`** — kartu galeri di beranda (cover + judul):
-   ```html
-   <a class="gallery-item" href="kegiatan.html?id=1" data-reveal>
-     <img src="images/galeri/minggu-1-1.svg" alt="Dokumentasi minggu pertama" loading="lazy" width="800" height="600">
-     <span class="gallery-overlay">
-       <span class="gallery-week">Minggu 1</span>
-       <span class="gallery-title">Penerjunan &amp; Observasi</span>
-       <span class="gallery-cta">Lihat cerita minggu ini →</span>
-     </span>
-   </a>
-   ```
-2. **`assets/js/kegiatan.js`** — isi halaman detail (judul, tanggal, lokasi, deskripsi, daftar foto + caption):
-   ```js
-   {
-     id: 1,
-     minggu: "Minggu ke-1",
-     judul: "Minggu 1 — Penerjunan & Observasi",
-     tanggal: "Desember 2026",
-     lokasi: "Desa Banglarangan & Kebagusan",
-     deskripsi: ["Paragraf pertama...", "Paragraf kedua..."],
-     foto: [
-       { src: "images/galeri/minggu-1-1.svg", alt: "...", caption: "Caption foto." },
-       { src: "images/galeri/minggu-1-2.svg", alt: "...", caption: "Caption foto." }
-     ]
-   }
-   ```
-   Foto pertama (`foto[0]`) dipakai sebagai cover besar di halaman detail; foto berikutnya tampil di grid "Momen minggu ini" lengkap dengan caption.
+- **Beranda (`index.html`)** — ganti `src` dan `alt` pada kartu galeri minggu terkait:
+  ```html
+  <a class="gallery-item" href="kegiatan.html?id=1" data-reveal>
+    <img src="images/galeri/minggu-1/cover.jpg" alt="..." loading="lazy" width="1600" height="1000">
+    ...
+  </a>
+  ```
+- **Detail (`assets/js/kegiatan.js`)** — setiap minggu punya dua format data:
+
+  **Format per hari (dipakai Minggu 1)** — foto dulu, cerita singkat di bawahnya:
+  ```js
+  {
+    id: 1,
+    minggu: "Minggu ke-1",
+    judul: "Minggu 1 — Penerjunan & Observasi",
+    tanggal: "Desember 2026",
+    lokasi: "Desa Banglarangan & Kebagusan",
+    hari: [
+      {
+        nama: "Hari 1",
+        potongan: [
+          {
+            foto: [
+              { src: "images/galeri/minggu-1/hari-1/IMG_8176.jpg", alt: "...", width: 1600, height: 1200 }
+            ],
+            cerita: "Cerita singkat di bawah foto."
+          }
+        ]
+      }
+    ]
+  }
+  ```
+  Halaman detail Minggu 1 tidak menampilkan cover besar (cover hanya di kartu
+  beranda). `width`/`height` harus sesuai foto; foto tampil utuh sesuai orientasi
+  (2 kolom desktop, 1 kolom mobile, maks tinggi 520 px).
+
+  **Format biasa (dipakai Minggu 2–4)** — cover besar + paragraf + grid caption:
+  ```js
+  {
+    id: 2,
+    minggu: "Minggu ke-2",
+    judul: "Minggu 2 — Belajar & Tumbuh Bersama",
+    tanggal: "Desember 2026",
+    lokasi: "Desa Banglarangan & Kebagusan",
+    deskripsi: ["Paragraf pertama...", "Paragraf kedua..."],
+    foto: [
+      { src: "images/galeri/minggu-2-1.svg", alt: "...", caption: "Caption foto." }
+    ]
+  }
+  ```
+  `foto[0]` dipakai sebagai cover besar di halaman detail; foto berikutnya tampil
+  di grid "Momen minggu ini" lengkap dengan caption.
 
 Nomor `id` harus sama antara link di beranda dan data di `kegiatan.js`.
-Usahakan foto landscape (16:10 untuk cover, 4:3 untuk grid), lebar ±800–1200 px,
-sudah dikompres (contoh: [squoosh.app](https://squoosh.app)).
+Sumber foto mentah Minggu 1 (`potongan-cerita/`, HEIC) tidak ikut di-commit
+(sudah masuk `.gitignore`); foto web disimpan sebagai JPG max 1600 px di
+`images/galeri/minggu-1/hari-*/`. Usahakan foto sudah dikompres
+(contoh: [squoosh.app](https://squoosh.app)).
 
 ---
 
@@ -124,5 +153,5 @@ Ubah nilai itu dan seluruh situs ikut menyesuaikan.
 - Responsif (mobile → desktop), menu mobile
 - Dark / light mode (tersimpan di browser)
 - Animasi scroll reveal & marquee
-- Galeri mingguan 4 minggu dengan halaman detail (foto + caption, tanggal, lokasi, cerita)
+- Galeri mingguan 4 minggu dengan halaman detail (foto dulu lalu cerita singkat, tanggal, lokasi; Minggu 2–4 masih format cover + caption)
 - Tanpa dependency — murni HTML/CSS/JS
