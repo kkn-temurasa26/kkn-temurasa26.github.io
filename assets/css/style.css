@@ -43,6 +43,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -230,6 +231,11 @@ body.loaded .loader {
   background: var(--surface);
   border-color: var(--accent);
   transform: translateY(-1px);
+}
+.icon-btn:active {
+  background: var(--surface);
+  border-color: var(--accent);
+  transform: scale(0.94);
 }
 .icon-btn svg { width: 19px; height: 19px; }
 .theme-toggle .icon-moon { display: none; }
