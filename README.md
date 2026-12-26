@@ -109,7 +109,9 @@ Galeri beranda berisi 4 kartu minggu (`Minggu 1–4`). Cover kartu diatur di
   Halaman detail Minggu 1 tidak menampilkan cover besar (cover hanya di kartu
   beranda). `width`/`height` harus sesuai foto. Semua foto tampil seragam dalam
   kotak 4:3 (`object-fit: cover`); potongan 2 foto tampil 2 kolom di desktop /
-  1 kolom di mobile, sedangkan 1 foto selebar kolom.
+  1 kolom di mobile, sedangkan 1 foto selebar kolom. Klik/tap foto untuk membuka
+  popup versi utuh (tanpa crop 4:3); tutup lewat tombol ×, area luar foto, atau
+  `Esc`.
 
   **Format biasa (dipakai Minggu 2–4)** — cover besar + paragraf + grid caption:
   ```js
@@ -154,5 +156,5 @@ Ubah nilai itu dan seluruh situs ikut menyesuaikan.
 - Responsif (mobile → desktop), menu mobile
 - Dark / light mode (tersimpan di browser)
 - Animasi scroll reveal & marquee
-- Galeri mingguan 4 minggu dengan halaman detail (foto dulu lalu cerita singkat, tanggal, lokasi; Minggu 2–4 masih format cover + caption)
+- Galeri mingguan 4 minggu dengan halaman detail (foto dulu lalu cerita singkat, tanggal, lokasi; klik foto Minggu 1 untuk popup versi utuh; Minggu 2–4 masih format cover + caption)
 - Tanpa dependency — murni HTML/CSS/JS

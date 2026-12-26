@@ -247,6 +247,11 @@ var KEGIATAN = [
         var fotoWrap = document.createElement('div');
         fotoWrap.className = 'potongan-foto' + (potongan.foto.length === 1 ? ' is-single' : '');
         potongan.foto.forEach(function (foto) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'potongan-foto-btn';
+          btn.setAttribute('aria-label', 'Perbesar foto: ' + (foto.alt || data.judul));
+
           var el = document.createElement('img');
           el.src = foto.src;
           el.alt = foto.alt || data.judul;
@@ -254,7 +259,8 @@ var KEGIATAN = [
           el.height = foto.height || 1200;
           el.loading = 'lazy';
           el.decoding = 'async';
-          fotoWrap.appendChild(el);
+          btn.appendChild(el);
+          fotoWrap.appendChild(btn);
         });
 
         var cerita = document.createElement('p');
@@ -306,6 +312,34 @@ var KEGIATAN = [
       });
       galeriEl.hidden = false;
     }
+  }
+
+  var lightbox = document.getElementById('foto-lightbox');
+  var lightboxImg = document.getElementById('foto-lightbox-img');
+  var lightboxClose = document.getElementById('foto-lightbox-close');
+
+  if (lightbox && lightboxImg && lightboxClose && hariEl) {
+    hariEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.potongan-foto-btn');
+      if (!btn) return;
+      var fotoEl = btn.querySelector('img');
+      if (!fotoEl) return;
+      lightboxImg.src = fotoEl.currentSrc || fotoEl.src;
+      lightboxImg.alt = fotoEl.alt;
+      lightbox.setAttribute('aria-label', 'Foto diperbesar: ' + fotoEl.alt);
+      lightbox.showModal();
+      document.body.classList.add('no-scroll');
+    });
+
+    lightboxClose.addEventListener('click', function () { lightbox.close(); });
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('close', function () {
+      document.body.classList.remove('no-scroll');
+    });
   }
 
   document.title = data.judul + ' — KKN Temu Rasa 2026';
